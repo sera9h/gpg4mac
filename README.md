@@ -45,19 +45,25 @@ Passphrases are always asked by GnuPG's own secure dialog (pinentry-mac); GPG4Ma
 - macOS 14 Sonoma or later
 - GnuPG with pinentry-mac, from either:
   - [GPG Suite](https://gpgtools.org), or
-  - Homebrew: `brew install gnupg pinentry-mac`
+  - Homebrew: `brew install gnupg pinentry-mac`, then tell gpg-agent to use pinentry-mac (GPG Suite does this for you):
+    ```bash
+    echo "pinentry-program $(brew --prefix)/bin/pinentry-mac" >> ~/.gnupg/gpg-agent.conf
+    gpgconf --kill gpg-agent
+    ```
 - To build: Xcode or the Xcode Command Line Tools (Swift 5.9+)
 
 ## Build
 
 ```bash
-git clone https://github.com/sephean/gpg4mac.git
+git clone https://github.com/sera9h/gpg4mac.git
 cd gpg4mac
 ./scripts/build-app.sh
 open build/GPG4Mac.app
 ```
 
 The script compiles the app, draws its icon and creates `build/GPG4Mac.app`. Drag it to your Applications folder to install it.
+
+Without Xcode, recent macOS SDKs cannot compile SwiftUI's `@State` (its macro plugin ships only with Xcode). The script detects this and builds with the newest installed SDK that works; set `SDKROOT` yourself to choose another one.
 
 The app is signed locally only, so the first time macOS may refuse to open it: right-click `GPG4Mac.app` and choose **Open**.
 
