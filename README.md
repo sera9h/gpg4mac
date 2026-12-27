@@ -101,3 +101,5 @@ docs/                      Icon and screenshots for this README (demo keys only)
 
 [MIT](LICENSE)
 new
+
+release
